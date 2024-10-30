@@ -6,7 +6,7 @@
 /*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:04:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2024/10/14 18:02:28 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2024/10/25 16:38:25 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 
 int	ft_isdigit(int c)
 {
-	if ('0' <= c && c <= '9')
+	unsigned char	a;
+
+	a = unsigned char c;
+	if ('0' <= a && a <= '9')
 		return (1);
 	return (0);
 }
