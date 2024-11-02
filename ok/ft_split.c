@@ -1,75 +1,88 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_split2.c                                        :+:      :+:    :+:   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/23 11:24:42 by jlaine-b          #+#    #+#             */
-/*   Updated: 2024/10/27 12:45:48 by jlaine-b         ###   ########.fr       */
+/*   Created: 2024/11/02 07:09:04 by jlaine-b          #+#    #+#             */
+/*   Updated: 2024/11/02 08:11:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdio.h>
 #include "libft.h"
 
-unsigned int	ft_nlines(char const *s, char c)
+unsigned int	ft_nwords(char const *s, char c)
 {
-	unsigned int	nlines;
+	unsigned int	n;
 	unsigned int	i;
 
-	nlines = 0;
+	if (s == NULL)
+		return (0);
+	n = 0;
 	if (s[0] != c && s[0] != '\0')
-		nlines = 1;
+		n = 1;
 	i = 0;
 	while (s[i] != '\0')
 	{
 		if (s[i] == c && s[i + 1] != '\0' && s[i + 1] != c)
-			nlines++;
+			n++;
 		i++;
 	}
-	return (nlines);
+	return (n);
 }
 
-char	**fill_tab(char **tab, char const *s, char c, unsigned int nlines)
+void	ft_free(char **tab, unsigned int imax)
 {
 	unsigned int	i;
-	unsigned int	j;
-	unsigned int	k;
-	unsigned int	l;
 
 	i = 0;
-	j = 0;
-	while (s[j] != '\0' && i < nlines)
-	{
-		while (s[j] == c)
-			j++;
-		if (s[j] != c)
-		{
-			k = j;
-			while (s[j] != c || s[j] == '\0')
-				j++;
-			tab[i] = malloc(sizeof(char) * (j - k + 1));
-			l = 0;
-			while (k != j)
-				tab[i][l++] = s[k++];
-			tab[i++][l] = '\0';
-		}
-	}
-	return (tab);
+	while (i < imax)
+		free(tab[i]);
+	free(tab);
+}
+
+char	*ft_fill(unsigned int j, char const *s, char c)
+{
+	unsigned int	k;
+	unsigned int	l;
+	char			*tabi;
+
+	k = 0;
+	l = j;
+	while (s[l] != c)
+		l++;
+	tabi = malloc(sizeof(char) * (l - j + 1));
+	if (!tabi)
+		return (NULL);
+	while (s[j] != c)
+		tabi[k++] = s[j++];
+	tabi[k] = '\0';
+	return (tabi);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	unsigned int	nlines;
 	char			**tab;
+	unsigned int	j;
+	unsigned int	i;
 
-	if (s == NULL)
-		return (NULL);
-	nlines = ft_nlines(s, c);
-	tab = malloc(sizeof(char *) * (nlines + 1));
+	i = 0;
+	j = 0;
+	tab = malloc(sizeof(char *) * (ft_nwords(s, c) + 1));
 	if (!tab)
 		return (NULL);
-	tab = fill_tab(tab, s, c, nlines);
-	tab[nlines] = NULL;
+	while (i < ft_nwords(s, c))
+	{
+		while (s[j] == c)
+			j++;
+		tab[i++] = ft_fill(j, s, c);
+		while (s[j] != c)
+			j++;
+		if (tab[i - 1] == NULL)
+			ft_free(tab, i - 1);
+	}
+	tab[i] = NULL;
 	return (tab);
 }
