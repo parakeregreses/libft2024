@@ -14,19 +14,17 @@
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	int		is1;
-	int		is2;
-	size_t	i;
+	unsigned char	*t1;
+	unsigned char	*t2;
+	size_t			i;
 
-	is1 = 0;
-	is2 = 0;
+	t1 = (unsigned char *)s1;
+	t2 = (unsigned char *)s2;
 	i = 0;
-	while ((*((char *)s1 + i) != '\0' || (*((char *)s2 + i) != '\0')) && i < n)
+	while (i < n)
 	{
-		is1 = is1 + *((char *)s1 + i);
-		is2 = is2 + *((char *)s2 + i);
-		if (is1 != is2)
-			return (is1 - is2);
+		if (t1[i] != t2[i])
+			return (t1[i] - t2[i]);
 		i++;
 	}
 	return (0);

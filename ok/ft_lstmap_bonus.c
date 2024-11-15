@@ -38,24 +38,26 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
 	t_list	*new_list;
 	t_list	*new_elem;
+	t_list	**start_list;
 
 	if (lst == NULL)
 		return (NULL);
 	if (f == NULL)
 		return (ft_lstcpy(lst, del));
 	new_list = ft_lstnew(f(lst->content));
+	start_list = &new_list;
 	if (!new_list)
 		return (NULL);
 	while (lst->next != NULL)
 	{
-		new_list->next = new_elem;
-		lst = lst->next ;
+		lst = lst->next;
 		new_elem = ft_lstnew(f(lst->content));
 		if (!new_elem)
 		{
 			ft_lstclear(&new_list, del);
 			return (NULL);
 		}
+		new_list->next = new_elem;
 	}
-	return (new_list);
+	return (*start_list);
 }

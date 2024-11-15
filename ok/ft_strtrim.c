@@ -11,9 +11,8 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdlib.h>
 
-int	isin_str(char c, char const *set)
+int	ischarinset(char c, char const *set)
 {
 	unsigned int	i;
 
@@ -29,42 +28,53 @@ int	isin_str(char c, char const *set)
 	return (0);
 }
 
-char	*trim(char *str, char const *s1, char const *set)
+char	*trim(char *str, char const *s1, char const *set, unsigned int n)
 {
 	unsigned int	i;
 	unsigned int	j;
 
 	i = 0;
 	j = 0;
-	while (s1[i] != '\0')
-	{
-		if (isin_str(s1[i], set) == 0)
-			str[j++] = s1[i++];
-		else
-			i++;
-	}
+	while (s1[i] != '\0' && (ischarinset(s1[i], set) == 1))
+		i++;
+	while (s1[i] != '\0' && j < (ft_strlen(s1) - n))
+		str[j++] = s1[i++];
 	str[j] = '\0';
 	return (str);
 }
 
 char	*ft_strtrim(char const *s1, char const *set)
 {
-	unsigned int	len;
 	unsigned int	i;
+	unsigned int	s1len;
 	char			*str;
 
-	len = 0;
 	i = 0;
+	s1len = ft_strlen(s1);
 	if (s1 == NULL)
 		return (NULL);
-	while (s1[i++] != '\0')
+	while (s1[i] != '\0' && (ischarinset(s1[i], set) == 1))
+		i++;
+	if (i != s1len)
 	{
-		if (isin_str(s1[i], set) == 0)
-			len++;
+		while (s1len > 0 && (ischarinset(s1[s1len - 1], set) == 1))
+		{
+			i++;
+			s1len--;
+		}
 	}
-	str = malloc(sizeof(char) * (len + 1));
+	str = malloc(sizeof(char) * (ft_strlen(s1) - i + 1));
 	if (!str)
 		return (NULL);
-	str = trim(str, s1, set);
+	str = trim(str, s1, set, i);
 	return (str);
 }
+/*
+#include <stdio.h>
+int	main(void)
+{
+	printf("%s\n", ft_strtrim("ffff", "fed"));
+	printf("afedb = %s\n", ft_strtrim("fafedbfd", "fed"));
+	printf("abfc = %s\n", ft_strtrim("abfcf", "fed"));
+	printf("%s\n", ft_strtrim("abcc", "fed"));
+}*/

@@ -12,16 +12,20 @@
 
 #include "libft.h"
 
-int	ft_strncmp(char *s1, char *s2, unsigned int n)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	unsigned int	i;
+	size_t			i;
+	unsigned char	*t1;
+	unsigned char	*t2;
 
+	t1 = (unsigned char *) s1;
+	t2 = (unsigned char *) s2;
 	i = 0;
-	while ((s1[i] != '\0' || s2[i] != '\0') && i < n)
+	while ((t1[i] != '\0' || t2[i] != '\0') && i < n)
 	{
-		if (s1[i] != s2[i])
+		if (t1[i] != t2[i])
 		{
-			if (s1[i] < s2[i])
+			if (t1[i] < t2[i])
 			{
 				return (-1);
 			}

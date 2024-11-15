@@ -23,14 +23,14 @@ char	*ft_strchr(const char *s, int c)
 	ptr = NULL;
 	while (s1[i] != '\0')
 	{
-		if (s1[i] == c)
+		if (s1[i] == (char) c)
 		{
 			ptr = &s1[i];
 			return (ptr);
 		}
 		i++;
 	}
-	if (c == '\0')
+	if ((char) c == '\0')
 		ptr = &s1[i];
 	return (ptr);
 }

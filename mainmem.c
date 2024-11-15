@@ -62,6 +62,7 @@ int main(void)
 // test memmove
 	size_t		n2;
     void        *dest;
+    void        *dest2;
     const void  *src;
 
 	n2 = 4;
@@ -71,15 +72,18 @@ int main(void)
     *((char *)dest + 1) = 'w';
     *((char *)dest + 2) = 'u';
     *((char *)dest + 3) = '\0';
-	dest = ft_memmove(dest, src, n2);
-/*    printf("adresse dest =%p\n", dest);
+	dest2 = strdup(dest);
+    printf("adresse dest =%p\n", dest);
     printf("a l'adresse dest =%s\n", (char *)dest);
-    printf("adresses ft_memove =%p\n", ft_memmove(dest, src, n2));
-    printf("ft_memmove =%s\n", ((char *)ft_memmove(dest, src, n2)));
-    printf("adresse memmove =%p\n", memmove(dest, src, n2));
-    printf("memmove =%s\n", ((char *)memmove(dest, src, n2)));i*/
+	dest = ft_memmove(dest, src, n2);
+    printf("adresses ft_memove =%p\n", dest);
+    printf("ft_memmove =%s\n", ((char *)dest));
+	dest2 = ft_memmove(dest2, src, n2);
+    printf("adresse memmove =%p\n", dest2);
+    printf("memmove =%s\n", (char *)dest2);
     free(dest);
 // test memchr
+/*
     const void  *s; 
     int         c;  
     size_t      n3;  
@@ -89,6 +93,6 @@ int main(void)
     n3 = 95; 
     printf("s = %p\n", s); 
     printf("memchr = %p\n", memchr(s, c, n3));
-    printf("ft_memchr = %p\n", ft_memchr(s, c, n3));
+    printf("ft_memchr = %p\n", ft_memchr(s, c, n3));*/
     return (0);
 }

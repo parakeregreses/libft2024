@@ -82,8 +82,3 @@ char	*ft_itoa(int n)
 		stra = itoanmin(n, stra);
 	return (stra);
 }
-
-int	main(void)
-{
-	printf("%s", ft_itoa(-2147483648));
-}

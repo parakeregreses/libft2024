@@ -11,34 +11,21 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <string.h>
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
 	size_t	i;
 
+	if (size == 0)
+		return (ft_strlen(src));
 	i = 0;
-	while (src[i] != '\0' && i < (size - 1))
+	while (i < (size - 1) && src[i] != '\0')
 	{
-		dst[i] = src [i];
+		dst[i] = src[i];
 		i++;
 	}
+	dst[i] = '\0';
 	while (src[i] != '\0')
 		i++;
-	dst[size] = '\0';
 	return (i);
-}
-
-#include <stdio.h>
-
-int	main(void)
-{
-	size_t	n;
-	char	*dst;
-	const char *src = "lionel";
-
-	dst = "uwu";
-	n = 3;
-	printf("%zu", ft_strlcpy(dst, src, n));
-	printf("%zu", strlcpy(dst, src, n));
 }

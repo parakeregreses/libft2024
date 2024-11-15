@@ -14,10 +14,7 @@
 
 int	ft_isdigit(int c)
 {
-	unsigned char	a;
-
-	a = unsigned char c;
-	if ('0' <= a && a <= '9')
+	if ('0' <= c && c <= '9')
 		return (1);
 	return (0);
 }

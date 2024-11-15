@@ -13,6 +13,17 @@
 #include <stdlib.h>
 #include "libft.h"
 
+char	*starttoolong(void)
+{
+	char	*str;
+
+	str = malloc(sizeof(char) * 1);
+	if (!str)
+		return (NULL);
+	str[0] = '\0';
+	return (str);
+}
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char			*str;
@@ -20,12 +31,14 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 
 	if (s == NULL)
 		return (NULL);
-	i = 0;
+	if (start >= ft_strlen(s))
+		return (starttoolong());
 	if ((ft_strlen(s) - start) < len)
 		len = ft_strlen(s) - start;
 	str = malloc(sizeof(char) * (len + 1));
 	if (!str)
 		return (NULL);
+	i = 0;
 	while (i < len)
 	{
 		str[i] = s[start + i];

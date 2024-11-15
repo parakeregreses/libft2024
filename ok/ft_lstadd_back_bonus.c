@@ -18,7 +18,16 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 
 	if (lst != NULL && new != NULL)
 	{
-		last = ft_lstlast(*lst);
-		(*last).next = new;
+		if (*lst == NULL)
+		{
+			(*new).next = NULL;
+			*lst = new;
+		}
+		else
+		{
+			last = ft_lstlast(*lst);
+			(*new).next = NULL;
+			(*last).next = new;
+		}
 	}
 }
