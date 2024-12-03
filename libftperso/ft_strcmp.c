@@ -21,7 +21,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	t1 = (unsigned char *) s1;
 	t2 = (unsigned char *) s2;
 	i = 0;
-	while ((t1[i] != '\0' || t2[i] != '\0')
+	while ((t1[i] != '\0' || t2[i] != '\0'))
 	{
 		if (t1[i] != t2[i])
 		{
