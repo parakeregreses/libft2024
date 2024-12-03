@@ -41,6 +41,7 @@ ft_lstadd_front.c\
 ft_lstsize.c\
 ft_lstclear.c\
 ft_lstmap.c\
+ft_strcmp.c\
 
 OBJS = $(SRCS:.c=.o)
 
