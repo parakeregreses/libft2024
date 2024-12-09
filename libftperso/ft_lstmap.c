@@ -16,10 +16,12 @@ static t_list	*ft_lstcpy(t_list *lst, void (*del)(void *))
 {
 	t_list	*new_list;
 	t_list	*new_elem;
+	t_list	*start_list;
 
 	new_list = ft_lstnew(lst->content);
 	if (!new_list)
 		return (NULL);
+	start_list = new_list;
 	while (lst->next != NULL)
 	{
 		lst = lst->next ;
@@ -32,7 +34,7 @@ static t_list	*ft_lstcpy(t_list *lst, void (*del)(void *))
 		new_list->next = new_elem;
 		new_list = new_list->next;
 	}
-	return (new_list);
+	return (start_list);
 }
 
 static t_list	*ft_full_del(void *ctn, t_list *list, void (*del)(void *))
